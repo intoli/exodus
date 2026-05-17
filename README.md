@@ -368,7 +368,7 @@ will output the following.
     /lib64/ld-linux-x86-64.so.2 (0x00007f89b3196000)
 ```
 
-The `linus-vdso.so.1` dependency refers to kernel space routines that are exported to user space, but the other four are shared library files on disk that are required in order to run `grep`.
+The `linux-vdso.so.1` dependency refers to kernel space routines that are exported to user space, but the other four are shared library files on disk that are required in order to run `grep`.
 Notably, one of these dependencies is the `/lib64/ld-linux-x86-64.so.2` linker itself.
 The location of this file is typically hardcoded into an ELF binary's `INTERP` header and the linker is invoked by the kernel when you run the program.
 We'll come back to that in a minute, but for now the main point is that we can find a binary's direct dependencies using the linker.
